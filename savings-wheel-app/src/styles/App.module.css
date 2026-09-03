@@ -1,0 +1,393 @@
+.app {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+  width: 100%;
+  background-color: var(--bg-base);
+}
+
+/* ── PWA Install Banner ── */
+.installBanner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  background: var(--accent-surface);
+  border-bottom: 1.5px solid var(--accent-border);
+  padding: 10px clamp(16px, 3vw, 36px);
+  position: relative;
+  z-index: 150;
+  animation: slideDown 0.25s ease;
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.installInfo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.installIcon {
+  font-size: 1.3rem;
+  line-height: 1;
+}
+
+.installTitle {
+  font-size: 0.86rem;
+  font-weight: 800;
+  color: var(--accent-dark);
+  display: block;
+}
+
+.installDesc {
+  font-size: 0.74rem;
+  color: var(--accent-text);
+  margin: 0;
+}
+
+.installActions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.installBtn {
+  padding: 6px 14px;
+  border-radius: var(--r-full);
+  background: var(--accent);
+  color: #ffffff !important;
+  font-size: 0.8rem;
+  font-weight: 700;
+  border: none;
+  box-shadow: 0 2px 6px rgba(5, 150, 105, 0.3);
+  transition: all 0.15s ease;
+}
+
+.installBtn:hover {
+  background: var(--accent-dark);
+}
+
+.dismissBtn {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  color: var(--accent-dark);
+  font-size: 0.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(5, 150, 105, 0.1);
+  border: none;
+  cursor: pointer;
+}
+
+.dismissBtn:hover {
+  background: rgba(5, 150, 105, 0.2);
+}
+
+/* ── Main Layout (Mobile-First) ── */
+.main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 360px;
+  align-items: start;
+  gap: clamp(20px, 2.5vw, 32px);
+  padding: clamp(20px, 2.5vw, 36px);
+  padding-bottom: calc(var(--nav-h) + 50px) !important;
+  max-width: 1440px;
+  margin: 0 auto;
+  width: 100%;
+  flex: 1;
+}
+
+.primaryColumn {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  min-width: 0;
+}
+
+.sidebarColumn {
+  min-width: 0;
+}
+
+.singleColumnWrap {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 680px;
+  margin: 0 auto;
+  gap: 20px;
+}
+
+@media (max-width: 1180px) {
+  .main {
+    grid-template-columns: minmax(0, 1fr) 330px;
+    gap: 20px;
+    padding: 20px;
+    padding-bottom: calc(var(--nav-h) + 50px) !important;
+  }
+}
+
+@media (max-width: 920px) {
+  .main {
+    grid-template-columns: 1fr;
+    padding: 14px 14px calc(var(--nav-h) + 40px) !important;
+    gap: 16px;
+  }
+}
+
+/* ── Mobile Grid Wrapper & Sticky Floating Action ── */
+.mobileGridWrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  position: relative;
+}
+
+.mobileFloatingBar {
+  position: fixed;
+  bottom: calc(var(--nav-h) + 24px);
+  left: 14px;
+  right: 14px;
+  z-index: 95;
+  background: #ffffff;
+  border: 1.5px solid var(--accent-border);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12), 0 2px 6px rgba(0, 0, 0, 0.06);
+  border-radius: var(--r-md);
+  padding: 10px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  animation: slideUp 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.floatingBarText {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.floatingBadge {
+  font-size: 0.88rem;
+  font-weight: 800;
+  color: var(--accent-dark);
+}
+
+.floatingAmt {
+  font-size: 0.76rem;
+  color: var(--text-secondary);
+  font-weight: 600;
+}
+
+.floatingActionBtn {
+  background-color: var(--accent) !important;
+  color: #ffffff !important;
+  padding: 8px 16px;
+  border-radius: var(--r-full);
+  font-size: 0.82rem;
+  font-weight: 700;
+  border: none;
+  box-shadow: 0 2px 8px rgba(5, 150, 105, 0.35);
+  white-space: nowrap;
+}
+
+/* ── Always-Visible Floating Bottom Navigation Bar (Dock) ── */
+.bottomNav {
+  display: flex !important;
+  position: fixed;
+  bottom: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 100;
+  width: min(540px, calc(100% - 24px));
+  height: 60px;
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1.5px solid var(--border);
+  border-radius: var(--r-xl);
+  justify-content: space-around;
+  align-items: center;
+  padding: 4px 10px;
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.12), 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+@media (max-width: 640px) {
+  .bottomNav {
+    bottom: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    transform: none !important;
+    width: 100% !important;
+    border-radius: 0 !important;
+    border-left: none !important;
+    border-right: none !important;
+    border-bottom: none !important;
+    height: calc(var(--nav-h) + env(safe-area-inset-bottom, 0px)) !important;
+    padding: 6px 8px calc(6px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+}
+
+.navBtn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  color: var(--text-muted);
+  padding: 6px 14px;
+  border-radius: var(--r-md);
+  transition: all 0.15s ease;
+  min-width: 60px;
+  cursor: pointer;
+  background: none;
+  border: none;
+}
+
+.navBtn:hover {
+  color: var(--text-primary);
+  background: var(--bg-hover);
+}
+
+.navIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.navLabel {
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.navActive {
+  color: var(--accent) !important;
+}
+
+.navActive .navIcon {
+  color: var(--accent) !important;
+}
+
+/* ── Settings Panel ── */
+.settingsPanel {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  padding: 24px;
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.eyebrow {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+  margin-bottom: 2px;
+}
+
+.settingsTitle {
+  font-family: var(--f-display);
+  font-size: 1.3rem;
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+.settingsList {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.settingCard {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 18px;
+  border-radius: var(--r-md);
+  background: var(--bg-card-subtle);
+  border: 1px solid var(--border);
+  gap: 16px;
+}
+
+.settingInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.settingInfo strong {
+  font-size: 0.9rem;
+  color: var(--text-primary);
+}
+
+.settingInfo p {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.dangerText {
+  color: var(--danger) !important;
+}
+
+.settingActionBtn {
+  padding: 8px 14px;
+  border-radius: var(--r-sm);
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  color: var(--text-primary);
+  font-size: 0.8rem;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: all 0.15s ease;
+}
+
+.settingActionBtn:hover {
+  background: var(--bg-muted);
+  border-color: var(--border-strong);
+}
+
+.settingDangerBtn {
+  padding: 8px 14px;
+  border-radius: var(--r-sm);
+  background: var(--danger-surface);
+  border: 1px solid var(--danger-border);
+  color: var(--danger);
+  font-size: 0.8rem;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: all 0.15s ease;
+}
+
+.settingDangerBtn:hover:not(:disabled) {
+  background: #fee2e2;
+}
+
+.settingDangerBtn:disabled {
+  opacity: 0.4;
+}

@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#ffffff" />
+    <meta name="description" content="SaveQuest · Envelope Savings Challenge — Minimalist financial discipline habit tracker" />
+    <title>SaveQuest · Envelope Savings Challenge</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet" />
+</head>
+
+<body>
+
+    <!-- ── HEADER ── -->
+    <header class="app-header">
+        <div class="header-left">
+            <div class="brand" id="brandHeader" style="cursor: pointer;" title="Customize Goal & Days">
+                <span class="brand-badge" id="brandBadge">
+                    <span class="brand-dot"></span>
+                    <span id="brandDaysCount">100</span>
+                </span>
+                <div class="brand-text">
+                    <span class="brand-title">SaveQuest</span>
+                    <span class="brand-subtitle" id="brandSubtitle">100-Day Savings Challenge</span>
+                </div>
+            </div>
+        </div>
+        <div class="header-right">
+            <div class="stat-pill stat-pill-goal" id="headerGoalPill" style="cursor: pointer; border: 1px solid var(--accent-border);" title="Customize Savings Goal & Days">
+                <span class="stat-label">Goal</span>
+                <span class="stat-value" id="headerGoal">₱5,050</span>
+            </div>
+            <div class="stat-pill stat-pill-saved" id="headerSavedPill">
+                <span class="stat-label">Total Saved</span>
+                <span class="stat-value" id="totalSaved">₱0</span>
+            </div>
+            <div class="stat-pill stat-pill-completed" id="headerCompletedPill">
+                <span class="stat-label">Completed</span>
+                <span class="stat-value-accent" id="daysCompleted">0<span class="stat-total" id="daysTotalLabel">/100</span></span>
+            </div>
+            <div class="progress-pill" id="progressPill">0%</div>
+            <button class="icon-btn" id="settingsBtn" aria-label="Settings" title="Booster Settings">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                    <circle cx="12" cy="12" r="3" />
+                    <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z" />
+                </svg>
+            </button>
+        </div>
+    </header>
+
+    <!-- ── MAIN LAYOUT ── -->
+    <main class="app-main">
+
+        <!-- LEFT: Grid Section -->
+        <section class="grid-section">
+            <div class="section-header">
+                <div>
+                    <div class="eyebrow">Envelope Tracker</div>
+                    <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                        <h2 class="section-title" style="margin:0;"><span id="sectionDaysCount">100</span> Envelopes <span class="target-label" id="sectionGoalSummary">(Goal: ₱5,050)</span></h2>
+                        <button type="button" class="text-link" id="customizeGoalBtn" style="font-size:0.75rem; font-weight:700;">✏️ Set Goal &amp; Days</button>
+                    </div>
+                </div>
+                <div class="progress-wrap">
+                    <div class="progress-track">
+                        <div class="progress-fill" id="progressFill" style="width: 0%"></div>
+                    </div>
+                    <span class="progress-label" id="progressLabel">0%</span>
+                </div>
+            </div>
+
+            <div class="grid-legend">
+                <span class="legend-item"><span class="legend-dot dot-done"></span>Saved</span>
+                <span class="legend-item"><span class="legend-dot dot-selected"></span>Selected for Today</span>
+                <span class="legend-item"><span class="legend-dot dot-available"></span>Available</span>
+            </div>
+
+            <div class="savings-grid" id="savingsGrid">
+                <!-- 100 Envelopes injected by JS -->
+            </div>
+        </section>
+
+        <!-- RIGHT: Control Panel -->
+        <aside class="control-panel">
+
+            <!-- Step 1: Envelope Selection Card -->
+            <div class="panel-card">
+                <div class="card-header">
+                    <span class="card-label">Step 1: Select Envelope</span>
+                    <button class="clear-link" id="clearSelectionBtn" style="display:none;">Clear</button>
+                </div>
+                <div id="selectionArea">
+                    <p class="unselected-prompt">
+                        Choose any envelope on the 100-grid, or draw a random surprise below:
+                    </p>
+                    <button class="draw-btn" id="drawBtn">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                            <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+                            <path d="M16 8h.01" />
+                            <path d="M8 8h.01" />
+                            <path d="M8 16h.01" />
+                            <path d="M16 16h.01" />
+                            <path d="M12 12h.01" />
+                        </svg>
+                        Draw Random Envelope
+                    </button>
+                </div>
+            </div>
+
+            <!-- Step 2: Optional Savings Booster -->
+            <div class="panel-card">
+                <div class="card-header">
+                    <span class="card-label">Step 2: Optional Booster</span>
+                    <button class="text-link" id="editWheelBtn">Edit options</button>
+                </div>
+                <div class="wheel-container" id="wheelContainer">
+                    <div class="wheel-pointer">▼</div>
+                    <canvas id="wheelCanvas" width="210" height="210"></canvas>
+                    <button class="wheel-center-btn" id="spinBtn">
+                        <span>SPIN</span>
+                    </button>
+                </div>
+                <div class="wheel-result-row">
+                    <span class="result-label">Booster applied:</span>
+                    <span class="result-badge" id="wheelResultVal">Standard (+₱0)</span>
+                </div>
+            </div>
+
+            <!-- Step 3: Deposit Summary & Confirmation -->
+            <div class="panel-card deposit-card">
+                <div class="card-header">
+                    <span class="card-label">Step 3: Deposit Summary</span>
+                </div>
+                <div class="deposit-summary-box">
+                    <div class="summary-row">
+                        <span class="summary-label">Base Envelope</span>
+                        <span class="summary-val" id="summaryBase">—</span>
+                    </div>
+                    <div class="summary-row">
+                        <span class="summary-label">Booster</span>
+                        <span class="summary-val-accent" id="summaryBooster">—</span>
+                    </div>
+                    <div class="summary-divider"></div>
+                    <div class="summary-row-total">
+                        <span class="summary-label-total">Total to Save</span>
+                        <span class="summary-val-total" id="finalAmount">—</span>
+                    </div>
+                </div>
+                <button class="confirm-btn" id="confirmBtn" disabled>
+                    Select an Envelope First
+                </button>
+            </div>
+
+    </main>
+
+    <!-- ── BOTTOM NAVIGATION BAR (PWA DOCK) ── -->
+    <nav class="bottom-nav" id="bottomNav">
+        <button class="nav-btn active" data-view="grid" id="navBtnGrid">
+            <span class="nav-icon">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="3" width="7" height="7"></rect>
+                    <rect x="14" y="3" width="7" height="7"></rect>
+                    <rect x="14" y="14" width="7" height="7"></rect>
+                    <rect x="3" y="14" width="7" height="7"></rect>
+                </svg>
+            </span>
+            <span class="nav-label">Envelopes</span>
+        </button>
+        <button class="nav-btn" data-view="deposit" id="navBtnDeposit">
+            <span class="nav-icon">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <path d="M12 8v8"></path>
+                    <path d="M8 12h8"></path>
+                </svg>
+            </span>
+            <span class="nav-label">Deposit</span>
+        </button>
+        <button class="nav-btn" data-view="stats" id="navBtnStats">
+            <span class="nav-icon">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="18" y1="20" x2="18" y2="10"></line>
+                    <line x1="12" y1="20" x2="12" y2="4"></line>
+                    <line x1="6" y1="20" x2="6" y2="14"></line>
+                </svg>
+            </span>
+            <span class="nav-label">Analytics</span>
+        </button>
+        <button class="nav-btn" data-view="settings" id="navBtnSettings">
+            <span class="nav-icon">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="3"></circle>
+                    <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+                </svg>
+            </span>
+            <span class="nav-label">Settings</span>
+        </button>
+    </nav>
+
+
+    <!-- ── MODAL: Set Target & Duration ── -->
+    <div class="modal-overlay" id="goalModal">
+        <div class="modal-box">
+            <div class="modal-header">
+                <div class="modal-badge">CHALLENGE PLANNER</div>
+                <button class="modal-close" id="closeGoalModal">✕</button>
+            </div>
+            <h3 class="modal-title">Set Target &amp; Duration</h3>
+            <p class="modal-sub">Customize your target savings amount and number of envelopes. The envelopes will automatically recalculate to reach your exact goal.</p>
+
+            <div style="margin-bottom:14px;">
+                <span class="card-label">Popular Presets</span>
+                <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:6px;">
+                    <button type="button" class="goal-preset-btn" data-target="5050" data-days="100">
+                        <strong>Classic 100-Day</strong>
+                        <span>₱5,050 · 100 Days</span>
+                    </button>
+                    <button type="button" class="goal-preset-btn" data-target="10000" data-days="100">
+                        <strong>10K Century</strong>
+                        <span>₱10,000 · 100 Days</span>
+                    </button>
+                    <button type="button" class="goal-preset-btn" data-target="5000" data-days="30">
+                        <strong>30-Day Sprint</strong>
+                        <span>₱5,000 · 30 Days</span>
+                    </button>
+                    <button type="button" class="goal-preset-btn" data-target="15000" data-days="50">
+                        <strong>50-Day Boost</strong>
+                        <span>₱15,000 · 50 Days</span>
+                    </button>
+                </div>
+            </div>
+
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:14px;">
+                <div>
+                    <label style="font-size:0.75rem; font-weight:700; color:var(--text-primary); display:block; margin-bottom:4px;">Savings Goal (₱)</label>
+                    <input type="number" id="inputGoalTarget" min="100" step="100" value="5050" style="width:100%; padding:9px 12px; border:1.5px solid var(--border); border-radius:var(--radius-md); font-weight:700; font-size:0.95rem; box-sizing:border-box;">
+                </div>
+                <div>
+                    <label style="font-size:0.75rem; font-weight:700; color:var(--text-primary); display:block; margin-bottom:4px;">Duration (Days)</label>
+                    <input type="number" id="inputGoalDays" min="5" max="365" value="100" style="width:100%; padding:9px 12px; border:1.5px solid var(--border); border-radius:var(--radius-md); font-weight:700; font-size:0.95rem; box-sizing:border-box;">
+                </div>
+            </div>
+
+            <div class="modal-breakdown" style="margin-bottom:14px;">
+                <div class="breakdown-row">
+                    <span class="br-label">Daily Average</span>
+                    <span class="br-value accent" id="previewAvg">₱51</span>
+                </div>
+                <div class="breakdown-row">
+                    <span class="br-label">Envelope Range</span>
+                    <span class="br-value" id="previewRange">₱1 to ₱100</span>
+                </div>
+            </div>
+
+            <label id="resetProgressWrap" style="display:none; align-items:center; gap:8px; font-size:0.78rem; color:var(--text-secondary); margin-bottom:16px; cursor:pointer;">
+                <input type="checkbox" id="checkResetProgress" style="accent-color:var(--accent);">
+                <span>Clear recorded envelopes and start fresh</span>
+            </label>
+
+            <div class="modal-actions">
+                <button class="modal-cancel-btn" id="cancelGoalModal">Cancel</button>
+                <button class="modal-confirm-btn" id="saveGoalBtn">Apply &amp; Update Envelopes</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ── MODAL: Daily Confirmation ── -->
+    <div class="modal-overlay" id="confirmModal">
+        <div class="modal-box">
+            <div class="modal-header">
+                <div class="modal-badge">CONFIRM DEPOSIT</div>
+                <button class="modal-close" id="closeModal">✕</button>
+            </div>
+            <h3 class="modal-title">Record Envelope <span id="modalEnvelopeNum">#—</span></h3>
+            <p class="modal-sub">Verify your contribution details below to mark this envelope as completed.</p>
+
+            <div class="modal-breakdown">
+                <div class="breakdown-row">
+                    <span class="br-label">Base Amount</span>
+                    <span class="br-value" id="modalDrawn">₱—</span>
+                </div>
+                <div class="breakdown-row">
+                    <span class="br-label">Booster Applied</span>
+                    <span class="br-value accent" id="modalBonus">Standard</span>
+                </div>
+                <div class="breakdown-divider"></div>
+                <div class="breakdown-row final-row">
+                    <span class="br-label-total">Total Deposit</span>
+                    <span class="br-value-total" id="modalFinal">₱—</span>
+                </div>
+            </div>
+
+            <div class="modal-actions">
+                <button class="modal-cancel-btn" id="cancelModal">Cancel</button>
+                <button class="modal-confirm-btn" id="modalConfirm">Confirm Deposit</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ── MODAL: Customize Wheel ── -->
+    <div class="modal-overlay" id="wheelModal">
+        <div class="modal-box wheel-edit-modal">
+            <div class="modal-header">
+                <div class="modal-badge">BOOSTER OPTIONS</div>
+                <button class="modal-close" id="closeWheelModal">✕</button>
+            </div>
+            <h3 class="modal-title">Customize Boosters</h3>
+            <p class="modal-sub">Add, customize, or remove the booster amounts used on the rotary selector.</p>
+
+            <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:12px;">
+                <button type="button" class="preset-pill-btn" id="presetBalanced">Balanced Default</button>
+                <button type="button" class="preset-pill-btn" id="presetMultipliers">Multipliers (2x/1.5x)</button>
+                <button type="button" class="preset-pill-btn" id="presetCashBoost">High Cash Boost</button>
+            </div>
+
+            <div class="wheel-options-list" id="wheelOptionsList">
+                <!-- Options injected by JS -->
+            </div>
+
+            <button class="add-option-btn" id="addOptionBtn">+ Add Option</button>
+
+            <div class="modal-actions">
+                <button class="modal-cancel-btn" id="cancelWheelModal">Cancel</button>
+                <button class="modal-confirm-btn" id="saveWheelOptions">Save Boosters</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ── MODAL: Envelope Detail & Reopen ── -->
+    <div class="modal-overlay" id="dayDetailModal">
+        <div class="modal-box day-detail-modal">
+            <div class="modal-header">
+                <div class="modal-badge-done">COMPLETED ENVELOPE</div>
+                <button class="modal-close" id="closeDayModal">✕</button>
+            </div>
+            <h3 class="modal-title">Envelope <span id="detailDay">—</span></h3>
+            <p class="modal-sub" id="detailDate">Recorded on —</p>
+
+            <div class="modal-breakdown">
+                <div class="breakdown-row">
+                    <span class="br-label">Base Target</span>
+                    <span class="br-value" id="detailBase">₱—</span>
+                </div>
+                <div class="breakdown-row">
+                    <span class="br-label">Booster</span>
+                    <span class="br-value" id="detailBonus">—</span>
+                </div>
+                <div class="breakdown-divider"></div>
+                <div class="breakdown-row final-row">
+                    <span class="br-label-total">Amount Saved</span>
+                    <span class="br-value-total" id="detailAmount">₱—</span>
+                </div>
+            </div>
+
+            <div class="detail-actions">
+                <button class="reopen-btn" id="reopenEnvelopeBtn">Undo Deposit / Reopen Envelope</button>
+                <button class="modal-cancel-btn" id="closeDetailBtn">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ── TOAST NOTIFICATION ── -->
+    <div class="toast-wrap" id="celebration" style="display: none;">
+        <div class="toast-box">
+            <div class="toast-icon">✓</div>
+            <div class="toast-text">
+                <div class="toast-title">Deposit Recorded</div>
+                <div class="toast-sub">Envelope <span id="celDay">#—</span> stamped with ₱<span id="celAmount">0</span></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

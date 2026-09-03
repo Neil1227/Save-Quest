@@ -1,0 +1,341 @@
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+
+@media (min-width: 1121px) {
+  .panel {
+    position: sticky;
+    top: calc(var(--header-h) + 18px);
+  }
+}
+
+/* Base Card */
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  padding: 16px 18px;
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.cardHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.cardLabel {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+}
+
+.targetTotalLabel {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.clearLink {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--danger);
+}
+
+.clearLink:hover {
+  text-decoration: underline;
+}
+
+/* Progress Stats Row */
+.statRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+}
+
+.statLarge {
+  font-family: var(--f-display);
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  line-height: 1.1;
+  font-feature-settings: "tnum";
+}
+
+.statLargeAccent {
+  font-family: var(--f-display);
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--accent);
+  line-height: 1.1;
+  font-feature-settings: "tnum";
+}
+
+.statDenom {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+.statSub {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  margin-top: 3px;
+  font-weight: 500;
+}
+
+.statRight {
+  text-align: right;
+}
+
+.progressContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.progressTrack {
+  height: 8px;
+  background: var(--bg-muted);
+  border-radius: var(--r-full);
+  overflow: hidden;
+  border: 1px solid var(--border-light);
+}
+
+.progressFill {
+  height: 100%;
+  background: var(--accent);
+  border-radius: var(--r-full);
+  transition: width 0.4s ease;
+}
+
+.progressDetails {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.74rem;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+/* Step 1: Envelope Selection */
+.unselectedBox {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.unselectedPrompt {
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+  line-height: 1.45;
+}
+
+.drawBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  padding: 10px 14px;
+  border-radius: var(--r-md);
+  background: var(--bg-muted);
+  border: 1px solid var(--border);
+  color: var(--text-primary);
+  font-size: 0.85rem;
+  font-weight: 600;
+  transition: all 0.15s ease;
+}
+
+.drawBtn:hover:not(:disabled) {
+  background: var(--bg-hover);
+  border-color: var(--border-strong);
+  transform: translateY(-1px);
+}
+
+.drawBtn:disabled {
+  opacity: 0.5;
+}
+
+.selectedEnvelopeBox {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  background: var(--accent-surface);
+  border: 1px solid var(--accent-border);
+  border-radius: var(--r-md);
+  padding: 12px 14px;
+}
+
+.selectedHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.selectedBadge {
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: var(--accent-dark);
+}
+
+.selectedBaseAmt {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--accent-text);
+}
+
+.selectedHint {
+  font-size: 0.76rem;
+  color: var(--accent-text);
+  line-height: 1.4;
+}
+
+/* Step 2: Booster Chips */
+.boosterQuickList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.boosterChip {
+  font-size: 0.74rem;
+  font-weight: 600;
+  padding: 5px 10px;
+  border-radius: var(--r-full);
+  background: var(--bg-muted);
+  border: 1px solid var(--border);
+  color: var(--text-secondary);
+  transition: all 0.15s ease;
+}
+
+.boosterChip:hover:not(:disabled) {
+  border-color: var(--border-strong);
+  color: var(--text-primary);
+}
+
+.boosterChipActive {
+  background: var(--accent-surface) !important;
+  border-color: var(--accent) !important;
+  color: var(--accent-dark) !important;
+}
+
+.boosterChip:disabled {
+  opacity: 0.5;
+}
+
+/* Step 3: Deposit Card */
+.depositCard {
+  border: 1.5px solid #a7f3d0 !important;
+  background: #ffffff !important;
+}
+
+.depositSummary {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 10px !important;
+  background: #f8faf9 !important;
+  border: 1.5px solid #e4e4e7 !important;
+  border-radius: var(--r-md);
+  padding: 14px 16px !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+}
+
+.summaryRow {
+  display: flex !important;
+  flex-direction: row !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+  width: 100% !important;
+  font-size: 0.88rem !important;
+  gap: 12px !important;
+}
+
+.summaryLabel {
+  color: #52525b !important;
+  font-weight: 600 !important;
+}
+
+.summaryVal {
+  font-weight: 700 !important;
+  color: #18181b !important;
+  font-feature-settings: "tnum";
+}
+
+.summaryValAccent {
+  font-weight: 800 !important;
+  color: #059669 !important;
+}
+
+.divider {
+  height: 1px;
+  background: #e4e4e7 !important;
+  margin: 4px 0 !important;
+}
+
+.summaryTotalRow {
+  display: flex !important;
+  flex-direction: row !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+  width: 100% !important;
+  padding-top: 2px !important;
+}
+
+.summaryTotalLabel {
+  font-size: 0.92rem !important;
+  font-weight: 800 !important;
+  color: #18181b !important;
+}
+
+.summaryTotalVal {
+  font-family: var(--f-display);
+  font-size: 1.35rem !important;
+  font-weight: 900 !important;
+  color: #047857 !important;
+  font-feature-settings: "tnum";
+}
+
+/* Confirm Action Button (10% Accent Hero - High Contrast Guaranteed) */
+.confirmBtn {
+  width: 100% !important;
+  min-height: 50px !important;
+  padding: 14px 20px !important;
+  border-radius: var(--r-md);
+  background-color: #059669 !important;
+  color: #ffffff !important;
+  font-family: var(--f-display);
+  font-size: 0.98rem !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.02em;
+  box-shadow: 0 4px 14px rgba(5, 150, 105, 0.35) !important;
+  transition: all 0.15s ease;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.25) !important;
+  border: none !important;
+}
+
+.confirmBtn:hover:not(:disabled) {
+  background-color: #047857 !important;
+  box-shadow: 0 6px 18px rgba(5, 150, 105, 0.45) !important;
+  transform: translateY(-2px);
+}
+
+.confirmBtn:disabled {
+  background-color: #f4f4f5 !important;
+  color: #71717a !important;
+  box-shadow: none !important;
+  border: 1.5px solid #d4d4d8 !important;
+  text-shadow: none !important;
+  opacity: 0.8 !important;
+}
