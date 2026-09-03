@@ -8,5 +8,5 @@ Route::options('/{any}', function () {
 })->where('any', '.*');
 
 Route::get('/challenge', [ChallengeStateController::class, 'show']);
-Route::put('/challenge', [ChallengeStateController::class, 'update']);
+Route::match(['put', 'post'], '/challenge', [ChallengeStateController::class, 'update']);
 Route::delete('/challenge', [ChallengeStateController::class, 'destroy']);

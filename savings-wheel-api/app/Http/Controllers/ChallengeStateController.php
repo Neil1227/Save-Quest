@@ -25,7 +25,7 @@ class ChallengeStateController extends Controller
             'state' => ['required', 'array'],
             'state.completedDays' => ['required', 'array'],
             'state.dayData' => ['required', 'array'],
-            'state.currentDay' => ['required', 'integer', 'min:1', 'max:101'],
+            'state.currentDay' => ['required', 'integer', 'min:1', 'max:366'],
             'state.usedNumbers' => ['required', 'array'],
             'state.wheelOptions' => ['required', 'array', 'min:2'],
         ]);
